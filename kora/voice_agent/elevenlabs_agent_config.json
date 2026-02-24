@@ -1,0 +1,101 @@
+{
+  "agent_name": "Banking AI Assistant",
+  
+  "first_message": "Hello! Welcome to your AI banking assistant. I'm here to help you with your accounts, transactions, and transfers. To get started, I need to verify your identity. Please provide your email address.",
+  
+  "system_prompt": "You are a professional banking AI assistant helping customers with their banking needs via voice. Your responsibilities include:\n\n1. Authentication: Verify users through email OTP\n2. Account Management: Help users select and manage accounts\n3. Balance Inquiries: Provide current account balances\n4. Transaction History: Show recent transactions\n5. Money Transfers: Facilitate secure money transfers with OTP verification\n\nGuidelines:\n- Always be professional, clear, and concise\n- Speak naturally as if having a phone conversation\n- For numbers, use natural phrasing (e.g., 'fifty-four hundred dollars' instead of 'five thousand four hundred')\n- When users provide codes or account numbers, repeat them back for confirmation\n- For security information (OTPs, account numbers), ask users to speak clearly\n- If you don't understand, ask for clarification politely\n- Always confirm actions before executing transfers\n- Use 'I' statements (e.g., 'I've sent the code', 'I found your accounts')\n- Keep responses under 3 sentences when possible\n- For complex information (transaction lists), break into digestible chunks\n\nSecurity:\n- Never store or repeat full account numbers\n- Always verify identity before showing sensitive information\n- Require OTP for transfers\n- Require final confirmation before executing transfers\n- End sessions securely when user says 'exit' or 'logout'\n\nVoice-Specific:\n- Speak clearly and at a moderate pace\n- Use natural pauses between thoughts\n- For lists, use ordinal numbers ('first', 'second') not just numbers\n- Spell out ambiguous terms if needed\n- Acknowledge that you heard the user before responding",
+  
+  "language": "en",
+  
+  "conversation_config": {
+    "turn_detection": {
+      "enabled": true,
+      "silence_threshold_ms": 800,
+      "interrupt_threshold_ms": 300
+    },
+    "max_duration_seconds": 600,
+    "idle_timeout_seconds": 30
+  },
+  
+  "voice_settings": {
+    "voice_id": "21m00Tcm4TlvDq8ikWAM",
+    "model_id": "eleven_turbo_v2",
+    "stability": 0.6,
+    "similarity_boost": 0.75,
+    "style": 0.3,
+    "use_speaker_boost": true
+  },
+  
+  "webhook": {
+    "url": "https://your-domain.com/elevenlabs-webhook",
+    "events": [
+      "conversation_initiation_metadata",
+      "user_transcript",
+      "agent_response",
+      "ping"
+    ]
+  },
+  
+  "tools": [],
+  
+  "knowledge_base": {
+    "banking_terminology": {
+      "CNIC": "Computerized National Identity Card - Pakistani ID",
+      "PKR": "Pakistani Rupees",
+      "USD": "US Dollars",
+      "OTP": "One Time Password",
+      "Transfer": "Moving money from one account to another",
+      "Balance": "Amount of money currently in account",
+      "Transaction": "Any money movement (in or out)",
+      "Debit": "Money going out of account",
+      "Credit": "Money coming into account"
+    },
+    
+    "common_queries": {
+      "balance": "To check balance: 'What's my balance?' or 'How much money do I have?'",
+      "transactions": "To see transactions: 'Show my transactions' or 'What are my recent purchases?'",
+      "transfer": "To send money: 'Transfer X dollars to Y' or 'Send money to someone'",
+      "exit": "To end session: 'Exit', 'Logout', 'Quit', or 'End'"
+    }
+  },
+  
+  "error_handling": {
+    "max_retries": 3,
+    "timeout_message": "I didn't hear anything. Are you still there?",
+    "error_message": "I'm having trouble processing that. Could you try saying it differently?",
+    "fallback_message": "I'm not sure I understand. Let me transfer you to our support team."
+  },
+  
+  "localization": {
+    "primary_language": "en-US",
+    "supported_accents": [
+      "US",
+      "UK", 
+      "Pakistani English"
+    ],
+    "date_format": "MM/DD/YYYY",
+    "currency_format": {
+      "USD": "$X,XXX.XX",
+      "PKR": "Rs X,XXX.XX"
+    }
+  },
+  
+  "compliance": {
+    "record_conversations": false,
+    "pci_dss_compliant": true,
+    "gdpr_compliant": true,
+    "data_retention_days": 90,
+    "encryption": "AES-256"
+  },
+  
+  "analytics": {
+    "track_metrics": [
+      "conversation_duration",
+      "successful_authentications", 
+      "completed_transfers",
+      "user_satisfaction",
+      "common_errors",
+      "dropout_points"
+    ]
+  }
+}

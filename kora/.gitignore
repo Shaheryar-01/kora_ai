@@ -1,0 +1,9 @@
+.env
+project_venv
+
+venv/
+__pycache__/
+.env
+ngrok.exe
+ngrok auth token.txt
+fb messenger auth token.txt

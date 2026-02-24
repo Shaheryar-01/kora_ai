@@ -1,0 +1,90 @@
+# Multi-stage Dockerfile for Banking Voice Agent
+
+FROM python:3.11-slim as base
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Create app directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first (for better caching)
+COPY requirements_voice.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements_voice.txt
+
+# Copy application code
+COPY elevenlabs_voice_agent.py .
+COPY state.py .
+COPY constants.py .
+COPY email_service.py .
+COPY translation_service.py .
+COPY ai_agent.py .
+COPY api_routes.py .
+COPY prompts.py .
+COPY mongo.py .
+COPY currency_service.py .
+
+# Copy .env if exists (for local development)
+COPY .env* ./
+
+# Expose port
+EXPOSE 8082
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:8082/health || exit 1
+
+# Run the application
+CMD ["uvicorn", "elevenlabs_voice_agent:app", "--host", "0.0.0.0", "--port", "8082"]
+
+
+# =====================================
+# Development Stage
+# =====================================
+FROM base as development
+
+# Install development dependencies
+RUN pip install --no-cache-dir \
+    pytest \
+    pytest-asyncio \
+    black \
+    flake8 \
+    mypy
+
+# Run with hot reload
+CMD ["uvicorn", "elevenlabs_voice_agent:app", "--host", "0.0.0.0", "--port", "8082", "--reload"]
+
+
+# =====================================
+# Production Stage
+# =====================================
+FROM base as production
+
+# Create non-root user
+RUN useradd -m -u 1000 voiceagent && \
+    chown -R voiceagent:voiceagent /app
+
+# Switch to non-root user
+USER voiceagent
+
+# Production settings
+ENV ENVIRONMENT=production
+
+# Run with production settings
+CMD ["uvicorn", "elevenlabs_voice_agent:app", \
+     "--host", "0.0.0.0", \
+     "--port", "8082", \
+     "--workers", "4", \
+     "--log-level", "info"]

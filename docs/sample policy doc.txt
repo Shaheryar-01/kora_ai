@@ -1,0 +1,40 @@
+Banking Policies and Procedures
+1. Purpose
+
+This policy establishes guidelines for the management of banking operations to ensure financial integrity, regulatory compliance, and effective risk management. It defines standards for account administration, transaction authorization, and internal controls.
+
+2. Scope
+
+This policy applies to all banking activities conducted by the organization, including cash management, electronic funds transfers, lending activities, and relationships with financial institutions. All employees involved in financial operations must comply with this policy.
+
+3. Account Management
+
+All bank accounts must be approved by authorized management and documented in the official register of accounts. Account signatories shall be limited to designated individuals, and changes to signing authority must be formally approved and recorded. Bank accounts shall be reconciled on a monthly basis.
+
+4. Transaction Authorization
+
+All financial transactions must be supported by appropriate documentation and approved according to established authorization limits. Dual authorization is required for high-value transactions, electronic payments, and changes to banking instructions.
+
+5. Cash Handling
+
+Cash receipts must be recorded promptly and deposited in full. Cash disbursements should be minimized and conducted only through approved methods. Physical access to cash and banking credentials must be restricted to authorized personnel.
+
+6. Electronic Banking and Security
+
+Access to online banking platforms must be protected by strong authentication controls. User credentials shall not be shared. All electronic transactions must comply with cybersecurity standards and be monitored for suspicious activity.
+
+7. Compliance and Regulatory Requirements
+
+All banking activities must comply with applicable laws and regulations, including anti-money laundering (AML) and know-your-customer (KYC) requirements. Any suspected violations must be reported immediately.
+
+8. Recordkeeping
+
+Bank statements, transaction records, and reconciliation reports must be retained in accordance with record retention requirements. Records must be accurate, complete, and available for audit or review.
+
+9. Review and Monitoring
+
+Banking activities shall be reviewed periodically to ensure compliance with this policy. Internal audits may be conducted to assess controls, accuracy, and adherence to procedures.
+
+10. Policy Review
+
+This policy shall be reviewed at least annually and updated as necessary to reflect changes in regulations, risk exposure, or operational practices.
